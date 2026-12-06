@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<title>CS2 CASE SIMULATOR — Симулятор кейсов</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CS<span>2</span></div>
+      <div class="brand-text">CASE <b>SIMULATOR</b><small>виртуальная экономика</small></div>
+      <button class="sidebar-close" data-act="toggle-sidebar" aria-label="Закрыть меню">✕</button>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-group">
+        <div class="nav-label">ГЛАВНОЕ</div>
+        <a class="nav-item active" data-page="home"><span class="ni">⌂</span>Обзор</a>
+        <a class="nav-item" data-page="cases"><span class="ni">▣</span>Кейсы <span class="nav-count" id="navCasesCount">55</span></a>
+        <a class="nav-item" data-page="inventory"><span class="ni">▤</span>Инвентарь <span class="nav-count" id="navInvCount">0</span></a>
+        <a class="nav-item" data-page="shop"><span class="ni">◈</span>Магазин</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">МЕХАНИКИ</div>
+        <a class="nav-item" data-page="upgrade"><span class="ni">⇧</span>Апгрейд</a>
+        <a class="nav-item" data-page="tradeup"><span class="ni">⇄</span>Контракты</a>
+        <a class="nav-item" data-page="battle"><span class="ni">⚔</span>Case Battle</a>
+        <a class="nav-item" data-page="jackpot"><span class="ni">◉</span>Джекпот</a>
+        <a class="nav-item" data-page="wheel"><span class="ni">◎</span>Колесо удачи</a>
+        <a class="nav-item" data-page="secret"><span class="ni">✦</span>Секретный кейс</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">ПРОГРЕСС</div>
+        <a class="nav-item" data-page="daily"><span class="ni">☀</span>Ежедневные</a>
+        <a class="nav-item" data-page="missions"><span class="ni">✓</span>Миссии</a>
+        <a class="nav-item" data-page="collections"><span class="ni">▦</span>Коллекции</a>
+        <a class="nav-item" data-page="achievements"><span class="ni">★</span>Достижения</a>
+        <a class="nav-item" data-page="stats"><span class="ni">▥</span>Статистика</a>
+        <a class="nav-item" data-page="leaderboard"><span class="ni">♛</span>Рекорды</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">ДОПОЛНИТЕЛЬНО</div>
+        <a class="nav-item" data-page="gallery"><span class="ni">▧</span>Галерея скинов</a>
+        <a class="nav-item" data-page="drops"><span class="ni">≋</span>Лента дропов</a>
+        <a class="nav-item" data-page="compare"><span class="ni">⚖</span>Сравнение</a>
+        <a class="nav-item" data-page="profile"><span class="ni">☺</span>Профиль</a>
+        <a class="nav-item" data-page="settings"><span class="ni">⚙</span>Настройки</a>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="side-status"><i></i> Симулятор активен · v1.0</div>
+      <div class="side-disclaimer">Все предметы и валюта — виртуальные. Реальных денег нет.</div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" data-act="toggle-sidebar"></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" data-act="toggle-sidebar" aria-label="Меню">☰</button>
+      <div class="topbar-title"><span id="pageTitle">Обзор</span><small id="pageSubtitle">Добро пожаловать в симулятор</small></div>
+      <div class="topbar-right">
+        <button class="coin-chip" data-page="shop" title="Ваш баланс">
+          <span class="coin-ic">◈</span><b id="topCoins">10 000</b>
+        </button>
+        <button class="lvl-chip" data-page="profile" title="Уровень аккаунта">
+          <span class="lvl-badge" id="topLevel">1</span>
+          <span class="lvl-progress"><i id="topLevelBar"></i></span>
+        </button>
+        <button class="icon-btn" data-page="daily" title="Ежедневная награда">🎁</button>
+        <button class="avatar-btn" data-page="profile" id="topAvatar" title="Профиль">P</button>
+      </div>
+    </header>
+
+    <main class="content" id="content"></main>
+
+    <footer class="footer">
+      <span>CS2 Case Simulator · демонстрационный проект</span>
+      <span>Виртуальная валюта · без реальных платежей · данные сохраняются в браузере</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="toast-stack" id="toasts"></div>
+<div class="modal-root" id="modalRoot"></div>
+<div class="fx-root" id="fxRoot"></div>
+<div class="open-root" id="openRoot"></div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/mechanics.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
